@@ -54,7 +54,7 @@ Ce dépôt présente un guide sur l'installation et la configuration de Debian 1
 - `📦` | **Virtualisation :** `Hyper-V` (ISO `Debian 13.6.0 amd64 netinst`)
 
 > [!TIP]
-> A chaque étape d'installation validée, je vous conseille de faire un `point de contrôle` (snapshot) de la machine. Comme ça si vous faites une erreur, vous pouvez revenir en arrière sans tout recommencer.
+> A chaque étape validée, je vous conseille de faire un `point de contrôle` (snapshot) de la machine, pour pouvoir revenir en arrière en cas d'erreur.
 
 ---
 
@@ -68,9 +68,9 @@ Ce dépôt présente un guide sur l'installation et la configuration de Debian 1
 > Pour afficher les captures d'écrans, cliquez sur le menu déroulant avec l'émoji : 📸
 
 > [!NOTE]
-> L'installateur Debian sans interface graphique se pilote uniquement au clavier : les `flèches` pour se déplacer dans les listes, `Tab` pour passer d'un champ à un bouton, et `Entrée` pour valider.
+> L'installateur se pilote au clavier : les `flèches` pour se déplacer, `Tab` pour passer aux boutons et `Entrée` pour valider.
 
-Au premier démarrage depuis le support d'installation de Debian 13 (ISO), le menu de l'installateur s'affiche. Sélectionnez `Install` (et non `Graphical install`, vu que l'on ne veut pas d'interface graphique) puis appuyez sur `Entrée`.
+Au premier démarrage depuis le support d'installation de Debian 13 (ISO), le menu de l'installateur s'affiche. Sélectionnez `Install` (et non `Graphical install`) puis appuyez sur `Entrée`.
 
 ![Boot menu](captures/2026-11-16%2015_07_19-SRV-FOG%20sur%20STBN-DELL5510%20-%20Connexion%20à%20un%20ordinateur%20virtuel.png)
 
@@ -80,7 +80,7 @@ Au premier démarrage depuis le support d'installation de Debian 13 (ISO), le me
 ## `🌍` ︲ Paramètres régionaux et linguistiques
 
 1. Sur la page qui s'affiche `Select a language`, sélectionnez la langue à utiliser pour l'installation, qui sera aussi la langue par défaut du système. Dans notre cas nous choisirons `French - Français`. Appuyez sur `Entrée`.
-2. Sur la page `Choix de votre situation géographique`, choisissez `France` puis validez avec `Entrée`. (Cela permet de définir le fuseau horaire ainsi que les paramètres régionaux du système)
+2. Sur la page `Choix de votre situation géographique`, choisissez `France` puis validez avec `Entrée`.
 3. Faites de même pour la page suivante, qui consistera à choisir la disposition du clavier, dans notre cas `Français`. Appuyez sur `Entrée`.
 
 <details>
@@ -102,7 +102,7 @@ Au premier démarrage depuis le support d'installation de Debian 13 (ISO), le me
 ## `🌐` ︲ Configuration du réseau
 
 > [!NOTE]
-> L'installateur détecte la carte réseau et récupère automatiquement une adresse IP grâce au DHCP du réseau local. C'est exactement ce qui nous est demandé (adressage IP dynamique), donc il n'y a rien à configurer de ce côté là.
+> L'installateur récupère tout seul une adresse IP grâce au DHCP, c'est ce qui nous est demandé, il n'y a donc rien à configurer.
 
 1. Sur la page `Configurer le réseau`, il vous est demandé de renseigner le `nom de machine`. Effacez le nom par défaut et marquez `SRV-FOG`. Appuyez sur `Continuer`.
 2. La page suivante vous demande le `Domaine`. Notre serveur n'appartient à aucun domaine, vous pouvez donc laisser le champ vide et appuyer sur `Continuer`.
@@ -122,7 +122,7 @@ Au premier démarrage depuis le support d'installation de Debian 13 (ISO), le me
 ## `🔑` ︲ Création des utilisateurs et des mots de passe
 
 > [!NOTE]
-> En temps normal il est conseillé de choisir un mot de passe fort, contenant au minimum 12 caractères, minuscule, majuscule, chiffre, caractères spéciaux... Ici les identifiants nous sont imposés (et non négociables).
+> En temps normal il faut un mot de passe fort, mais ici les identifiants nous sont imposés.
 
 ### Compte super-utilisateur (`root`)
 
@@ -162,10 +162,10 @@ Au premier démarrage depuis le support d'installation de Debian 13 (ISO), le me
 ## `💾` ︲ Partitionnement du disque
 
 1. Sur la page `Partitionner les disques`, choisissez la méthode `Assisté - utiliser un disque entier`. Appuyez sur `Entrée`.
-2. Sélectionnez le disque à partitionner, dans mon cas `SCSI1 (0,0,0) (sda) - 107.4 GB Msft Virtual Disk` (qui correspond à notre disque de `100 Go`). Appuyez sur `Entrée`.
+2. Sélectionnez le disque à partitionner, dans mon cas `SCSI1 (0,0,0) (sda) - 107.4 GB Msft Virtual Disk`. Appuyez sur `Entrée`.
 3. Pour le schéma de partitionnement, laissez l'option `Tout dans une seule partition (recommandé pour les débutants)`. Appuyez sur `Entrée`.
 4. Un récapitulatif de la table des partitions s'affiche (`ESP`, `ext4` monté sur `/` et `swap`). Si tout vous semble ok, sélectionnez `Terminer le partitionnement et appliquer les changements`.
-5. Une dernière confirmation vous est demandée. Attention, par défaut c'est `Non` qui est sélectionné : déplacez vous sur `Oui` puis appuyez sur `Entrée` pour écrire les modifications sur le disque.
+5. Une dernière confirmation vous est demandée. Attention, par défaut c'est `Non` qui est sélectionné : déplacez vous sur `Oui` puis appuyez sur `Entrée`.
 
 > [!WARNING]
 > Toutes les données présentes sur le disque sélectionné seront effacées. Ici ce n'est pas grave vu que le disque de la VM est vierge.
@@ -223,7 +223,7 @@ Une fois le partitionnement fait, l'installateur installe le système de base. P
 <a id="selectionLogiciels"></a>
 ## `🧩` ︲ Sélection des logiciels
 
-1. L'installateur vous propose de participer à l'étude statistique sur l'utilisation des paquets (`popularity-contest`). Je vous conseille de répondre `Non`, ça ne sert à rien pour notre serveur.
+1. L'installateur vous propose de participer à l'étude statistique sur l'utilisation des paquets (`popularity-contest`). Je vous conseille de répondre `Non`.
 2. Sur la page `Sélection des logiciels`, c'est ici que l'on choisit de ne pas installer d'interface graphique. Avec les `flèches` et la touche `Espace` pour cocher/décocher :
    - `Environnement de bureau Debian` : **décoché**
    - `GNOME` (et tous les autres bureaux) : **décoché**
@@ -233,7 +233,7 @@ Une fois le partitionnement fait, l'installateur installe le système de base. P
 3. Une fois la sélection faite, appuyez sur `Continuer` et patientez pendant l'installation des paquets.
 
 > [!IMPORTANT]
-> Bien penser à décocher l'environnement de bureau, sinon Debian va installer une interface graphique, ce qui n'est pas du tout ce que l'on veut pour un serveur. Et ne pas oublier de cocher `serveur SSH`, qui nous permettra d'administrer le serveur à distance.
+> Bien penser à décocher l'environnement de bureau, et à cocher `serveur SSH` pour administrer le serveur à distance.
 
 <details>
   <summary><strong>📸︲Sélection des logiciels</strong></summary>
@@ -245,7 +245,7 @@ Une fois le partitionnement fait, l'installateur installe le système de base. P
 <a id="finInstall"></a>
 ## `⏳` ︲ Fin de l'installation
 
-1. Une fois les logiciels installés, l'installateur installe tout seul le programme de démarrage `GRUB` (c'est lui qui permet de démarrer Debian au lancement de la machine). Il n'y a rien à faire, patientez.
+1. Une fois les logiciels installés, l'installateur installe tout seul le programme de démarrage `GRUB`. Il n'y a rien à faire, patientez.
 2. L'étape `Fin de l'installation` se lance ensuite et termine les derniers réglages. Patientez encore un peu.
 3. Une fois fini, la page `Terminer l'installation` s'affiche. Appuyez sur `Continuer`, la machine redémarre.
 
@@ -290,7 +290,7 @@ Une fois le partitionnement fait, l'installateur installe le système de base. P
 <a id="connexionSSH"></a>
 ## `🖧` ︲ Connexion au serveur en SSH
 
-Notre serveur n'a pas d'interface graphique, il est donc beaucoup plus pratique de l'administrer à distance depuis notre poste, grâce au service SSH installé précédemment.
+Notre serveur n'a pas d'interface graphique, il est donc plus pratique de l'administrer à distance en SSH.
 
 1. Sur votre poste Windows, ouvrez une `invite de commandes` (Win+R taper cmd).
 2. Connectez vous au serveur avec le compte `btssio` en tapant la commande :
@@ -305,7 +305,7 @@ Notre serveur n'a pas d'interface graphique, il est donc beaucoup plus pratique 
 5. Le prompt passe de `btssio@SRV-FOG:~$` à `root@SRV-FOG:/home/btssio#`, vous êtes bien connecté en `root`.
 
 > [!NOTE]
-> Par défaut, Debian interdit la connexion SSH directement avec le compte `root` par mot de passe (pour des raisons de sécurité). C'est pour ça que l'on se connecte d'abord avec `btssio` puis que l'on passe en `root` avec `su`.
+> Par défaut, Debian interdit la connexion SSH en `root`. C'est pour ça que l'on se connecte avec `btssio` puis que l'on passe en `root` avec `su`.
 
 <details>
   <summary><strong>📸︲Connexion SSH depuis Windows</strong></summary>
